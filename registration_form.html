@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            html{
+                background-color:rgba(175, 16, 16, 0.769);
+            }
+            h1 {
+                color: white;
+                font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            }
+            body {
+                margin: 70px;
+                margin-left: 250px;
+                margin-right: 250px;
+                text-align: center;
+                background-color: rgba(36, 72, 116, 0.763);
+                padding: 20px;
+            }
+            label{
+                font-weight: bold;
+                font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+                font-size:20px;
+                width:200px;
+                display: inline-block;
+                color: white;
+            }
+            input[type=text], input[type=date], input[type=email], input[type=tel] {
+                background-color: rgba(255, 255, 255, 0.822);
+                font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+                text-align: center;
+                border: 0px;
+                border-radius: 15px;
+                font-size: 15px;
+                width: 200px;
+                padding: 8px;
+            }
+            input[type=submit], input[type=reset] {
+                background-color: rgb(255, 255, 255);
+                font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+                text-align: center;
+                border: 0px;
+                border-radius: 15px;
+                font-size: 30px;
+                width: 120px;
+                padding: 8px;
+                font-weight: bolder;
+            }
+        </style>
+        <title> registration form</title>
+        <h1> "REGISTRATION FORM" </h1>
+    </head>
+    <body>
+        <form action="action.php" onsubmit="return validate()" autocomplete="off" method="post">
+            <label> First Name: </label><input type="text" name="a" id="a" required><br><br>
+            <label> Last Name: </label><input type="text" name="b" id="b" required><br><br>
+            <label> Date of Birth: </label><input type="date" name="c" id="c" required><br><br>
+            <label> Email ID: </label><input type="email" name="d" id="d" required><br><br>
+            <label> Mobile Number: </label><input type="tel" minlength="11" maxlength="11" name="e" id="e" required><br><br>
+            <input type="submit" style="margin-right: 20px;">
+            <input type="reset">
+        </form>
+        <script>
+            function validate(){
+                let first_name = document.getElementById("a").value;
+                let last_name = document.getElementById("b").value;
+                let email_id = document.getElementById("d").value;
+                let mobile_number = document.getElementById("e").value;
+
+                if (!/^[A-Za-z\s]+$/.test(first_name)){
+                    alert("Invalid First name !!");
+                    return false;
+                }
+                if (!/^[A-Za-z\s]+$/.test(last_name)){
+                    alert("Invalid last name !!");
+                    return false;
+                }
+                if (!email_id.includes(".")){
+                    alert("Invalid email id !!");
+                    return false;
+                }
+                if (!/^[0-9]+$/.test(mobile_number)){
+                    alert("Invalid mobile number !!");
+                    return false;
+                }
+                return true;
+            }
+        </script>
+    </body>
+</html>
